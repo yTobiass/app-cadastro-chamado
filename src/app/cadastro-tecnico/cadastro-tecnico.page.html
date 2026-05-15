@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Cadastrar Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="floating">Nome *</ion-label>
+    <ion-input [(ngModel)]="nome"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Especialidade *</ion-label>
+    <ion-select [(ngModel)]="especialidade" placeholder="Selecione">
+      <ion-select-option *ngFor="let e of especialidades" [value]="e">{{ e }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Contato (tel. ou e-mail) *</ion-label>
+    <ion-input [(ngModel)]="contato"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Situação</ion-label>
+    <ion-select [(ngModel)]="situacao">
+      <ion-select-option value="Ativo">Ativo</ion-select-option>
+      <ion-select-option value="Inativo">Inativo</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <p class="erro" *ngIf="erro">{{ erro }}</p>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="salvar()">
+    <ion-icon slot="start" name="save-outline"></ion-icon>
+    Salvar Técnico
+  </ion-button>
+</ion-content>

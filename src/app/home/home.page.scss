@@ -1,0 +1,144 @@
+ion-content {
+  --background: transparent;
+}
+
+.login-bg {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1a73e8 0%, #0d47a1 60%, #1565c0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  background: #fff;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px 36px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Logo ── */
+.logo-area {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a73e8, #0d47a1);
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(26, 115, 232, 0.4);
+
+  ion-icon {
+    font-size: 38px;
+    color: #fff;
+  }
+}
+
+.logo-area h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 6px;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ── Inputs ── */
+.form-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  background: #f3f6fb;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 4px 14px;
+  transition: border-color 0.2s;
+
+  &:focus-within {
+    border-color: #1a73e8;
+    background: #fff;
+  }
+}
+
+.input-icon {
+  font-size: 20px;
+  color: #94a3b8;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+.custom-input {
+  --background: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  --color: #1a1a2e;
+  --placeholder-color: #94a3b8;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+/* ── Erro ── */
+.erro-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+
+  ion-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+}
+
+/* ── Botão ── */
+.btn-entrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px;
+  margin-top: 6px;
+  background: linear-gradient(135deg, #1a73e8, #0d47a1);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
+  transition: opacity 0.2s, transform 0.1s;
+
+  ion-icon {
+    font-size: 20px;
+  }
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+}

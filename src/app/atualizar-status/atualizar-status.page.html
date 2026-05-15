@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="chamado">
+  <ion-card>
+    <ion-card-content>
+      <strong>Chamado:</strong> {{ chamado.titulo }}<br>
+      <strong>Solicitante:</strong> {{ chamado.solicitante }}
+    </ion-card-content>
+  </ion-card>
+
+  <ion-item>
+    <ion-label>Novo Status</ion-label>
+    <ion-select [(ngModel)]="novoStatus" placeholder="Selecione">
+      <ion-select-option *ngFor="let s of statusOptions" [value]="s">{{ s }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Observação do Atendimento</ion-label>
+    <ion-textarea [(ngModel)]="observacao" rows="4" autoGrow="true"></ion-textarea>
+  </ion-item>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="salvar()">
+    <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+    Salvar Atualização
+  </ion-button>
+</ion-content>

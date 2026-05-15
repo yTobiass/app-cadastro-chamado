@@ -1,0 +1,48 @@
+<ion-content fullscreen>
+  <div class="login-bg">
+    <div class="login-card">
+
+      <div class="logo-area">
+        <div class="icon-circle">
+          <ion-icon name="construct-outline"></ion-icon>
+        </div>
+        <h1>Chamados Técnicos</h1>
+        <p class="subtitle">Gerencie seus chamados com facilidade</p>
+      </div>
+
+      <div class="form-area">
+        <div class="input-group">
+          <ion-icon name="person-outline" class="input-icon"></ion-icon>
+          <ion-input
+            [(ngModel)]="usuario"
+            type="text"
+            placeholder="Usuário"
+            autocomplete="username"
+            class="custom-input">
+          </ion-input>
+        </div>
+
+        <div class="input-group">
+          <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+          <ion-input
+            [(ngModel)]="senha"
+            type="password"
+            placeholder="Senha"
+            class="custom-input">
+          </ion-input>
+        </div>
+
+        <div class="erro-box" *ngIf="erro">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          {{ erro }}
+        </div>
+
+        <button class="btn-entrar" (click)="login()">
+          <ion-icon name="log-in-outline"></ion-icon>
+          Entrar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

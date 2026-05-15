@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Cadastrar Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="floating">Solicitante *</ion-label>
+    <ion-input [(ngModel)]="solicitante"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Setor</ion-label>
+    <ion-input [(ngModel)]="setor"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Título *</ion-label>
+    <ion-input [(ngModel)]="titulo"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Descrição *</ion-label>
+    <ion-textarea [(ngModel)]="descricao" rows="3" autoGrow="true"></ion-textarea>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Prioridade *</ion-label>
+    <ion-select [(ngModel)]="prioridade" placeholder="Selecione">
+      <ion-select-option *ngFor="let p of prioridades" [value]="p">{{ p }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Data de Abertura</ion-label>
+    <ion-input [(ngModel)]="dataAbertura" type="date"></ion-input>
+  </ion-item>
+
+  <ion-item [disabled]="tecnicos.length === 0">
+    <ion-label>Técnico Responsável *</ion-label>
+    <ion-select [(ngModel)]="tecnico" placeholder="Selecione">
+      <ion-select-option *ngFor="let t of tecnicos" [value]="t.nome">{{ t.nome }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <div class="aviso-sem-tecnicos" *ngIf="tecnicos.length === 0">
+    <ion-icon name="warning-outline"></ion-icon>
+    <h3>Nenhum técnico ativo!</h3>
+    <p>É necessário ter ao menos um técnico ativo cadastrado para abrir um chamado.</p>
+    <ion-button size="small" fill="outline" color="warning" (click)="irParaCadastroTecnico()">
+      <ion-icon slot="start" name="person-add-outline"></ion-icon>
+      Cadastrar Técnico Agora
+    </ion-button>
+  </div>
+
+  <p class="erro" *ngIf="erro">{{ erro }}</p>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="salvar()" [disabled]="tecnicos.length === 0">
+    <ion-icon slot="start" name="save-outline"></ion-icon>
+    Salvar Chamado
+  </ion-button>
+</ion-content>

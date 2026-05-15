@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Sobre o Aplicativo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="ion-text-center cabecalho">
+    <ion-icon name="construct-outline" color="primary"></ion-icon>
+    <h1>Chamados Técnicos</h1>
+  </div>
+
+  <ion-card>
+    <ion-card-content>
+      <ion-list lines="none">
+        <ion-item>
+          <ion-icon name="school-outline" slot="start" color="primary"></ion-icon>
+          <ion-label class="ion-text-wrap">
+            <h3>Disciplina</h3>
+            <p>Desenvolvimento Mobile com Ionic/Angular</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="bulb-outline" slot="start" color="primary"></ion-icon>
+          <ion-label class="ion-text-wrap">
+            <h3>Objetivo</h3>
+            <p>Praticar criação de páginas, navegação, formulários, arrays e services no Ionic/Angular.</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="code-slash-outline" slot="start" color="primary"></ion-icon>
+          <ion-label class="ion-text-wrap">
+            <h3>Tecnologias</h3>
+            <p>Ionic, Angular, TypeScript, SCSS</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="save-outline" slot="start" color="primary"></ion-icon>
+          <ion-label class="ion-text-wrap">
+            <h3>Armazenamento</h3>
+            <p>Arrays em memória via Angular Service — sem banco de dados.</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+          <ion-label class="ion-text-wrap">
+            <h3>Desenvolvido por</h3>
+            <p>Gabriel Tobias &nbsp;|&nbsp; RA: 8201854</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

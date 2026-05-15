@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Lista de Chamados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/cadastro-chamado">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list *ngIf="chamados.length > 0">
+    <ion-item *ngFor="let c of chamados" (click)="verDetalhes(c.id)" detail button>
+      <ion-label>
+        <h2>{{ c.titulo }}</h2>
+        <p>{{ c.solicitante }} &mdash; {{ c.tecnico }}</p>
+      </ion-label>
+      <div slot="end" style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+        <ion-badge [color]="corPrioridade(c.prioridade)">{{ c.prioridade }}</ion-badge>
+        <ion-badge [color]="corStatus(c.status)">{{ c.status }}</ion-badge>
+      </div>
+    </ion-item>
+  </ion-list>
+
+  <div class="vazio ion-padding ion-text-center" *ngIf="chamados.length === 0">
+    <ion-icon name="clipboard-outline"></ion-icon>
+    <p>Nenhum chamado cadastrado.</p>
+    <ion-button routerLink="/cadastro-chamado">Cadastrar Chamado</ion-button>
+  </div>
+</ion-content>

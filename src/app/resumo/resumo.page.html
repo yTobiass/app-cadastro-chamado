@@ -1,0 +1,84 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Resumo dos Chamados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Totais Gerais</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <div class="stat-box">
+              <div class="stat-num">{{ total }}</div>
+              <div class="stat-label">Chamados</div>
+            </div>
+          </ion-col>
+          <ion-col size="6">
+            <div class="stat-box">
+              <div class="stat-num">{{ totalTecnicos }}</div>
+              <div class="stat-label">Técnicos</div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Por Status</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-label>Aberto</ion-label>
+        <ion-badge slot="end" color="primary">{{ count('status', 'Aberto') }}</ion-badge>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>Em atendimento</ion-label>
+        <ion-badge slot="end" color="warning">{{ count('status', 'Em atendimento') }}</ion-badge>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>Concluído</ion-label>
+        <ion-badge slot="end" color="success">{{ count('status', 'Concluído') }}</ion-badge>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>Cancelado</ion-label>
+        <ion-badge slot="end" color="medium">{{ count('status', 'Cancelado') }}</ion-badge>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Por Prioridade</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-label>Baixa</ion-label>
+        <ion-badge slot="end" color="success">{{ count('prioridade', 'Baixa') }}</ion-badge>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>Média</ion-label>
+        <ion-badge slot="end" color="warning">{{ count('prioridade', 'Média') }}</ion-badge>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>Alta</ion-label>
+        <ion-badge slot="end" color="danger">{{ count('prioridade', 'Alta') }}</ion-badge>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>Urgente</ion-label>
+        <ion-badge slot="end" color="dark">{{ count('prioridade', 'Urgente') }}</ion-badge>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
